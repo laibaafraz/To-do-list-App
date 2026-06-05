@@ -1,53 +1,91 @@
-Week 2 - Data Management and Persistent Storage
-A Flutter app built for Week 2 learning objectives covering state management and local data storage.
+# Data Management and Persistent Storage
 
-Features
-1. Counter App
+A Flutter app covering state management and local data storage. The app has two screens — a Counter App and a To-Do List App.
 
-Increase and decrease a counter value using buttons
-Counter value is saved using SharedPreferences
-Value is restored automatically when the app is restarted
+---
 
-2. To-Do List App
+## Features
 
-Add tasks using a text field
-Tasks are displayed in a ListView
-Tasks are saved using SharedPreferences
-Tasks remain saved even after closing the app
-Delete any task by tapping the delete icon
+### Counter App
+- Increase the counter value by tapping the **+** button
+- Decrease the counter value by tapping the **-** button
+- Reset the counter back to 0
+- Counter value is automatically saved using SharedPreferences
+- Counter value is restored when the app is reopened
 
+### To-Do List App
+- Add new tasks using a text field
+- Display all tasks in a ListView
+- Delete any task by tapping the delete icon
+- Tasks are saved using SharedPreferences
+- Tasks are restored automatically when the app is reopened
 
-Screens
-ScreenDescriptionCounter ScreenSimple counter with increase, decrease and reset buttonsTo-Do ScreenAdd, view and delete tasks with local storage
+---
 
-Project Structure
+## What I Learned
+
+- How to use `setState` to update the UI when data changes
+- How to use `SharedPreferences` to save and load data locally
+- How to display a list of items using `ListView.builder`
+- How to use `TextEditingController` to get text input from the user
+- How to dynamically add and remove items from a list using `setState`
+
+---
+
+## How It Works
+
+### Counter
+| Action | What Happens |
+|--------|-------------|
+| Tap + | Counter increases by 1 and saves to SharedPreferences |
+| Tap - | Counter decreases by 1 and saves to SharedPreferences |
+| Tap Reset | Counter goes back to 0 and saves to SharedPreferences |
+| App Restart | Counter loads the last saved value automatically |
+
+### To-Do List
+| Action | What Happens |
+|--------|-------------|
+| Type in text field and tap Add | New task is added to the list |
+| Tap delete icon | Task is removed from the list |
+| App Restart | All tasks are loaded back from SharedPreferences |
+
+---
+
+## Project Structure
+
+```
 lib/
-├── main.dart                  # App entry point and bottom navigation
+├── main.dart
 └── screens/
-    ├── counter_screen.dart    # Counter app with setState and SharedPreferences
-    └── todo_screen.dart       # To-Do list with ListView and SharedPreferences
+    ├── counter_screen.dart
+    └── todo_screen.dart
+```
 
-Packages Used
-PackageVersionPurposeshared_preferences^2.2.2Save and retrieve data locally
+---
 
-How to Run
-Step 1 — Clone or download the project
-Step 2 — Install dependencies
-bashflutter pub get
-Step 3 — Run the app
-bashflutter run
+## Packages Used
 
-Concepts Covered
+| Package | Version | Purpose |
+|---------|---------|---------|
+| shared_preferences | ^2.2.2 | Save and load data locally |
 
-setState for managing widget state
-SharedPreferences for persistent local storage
-ListView.builder for displaying a list of items
-BottomNavigationBar for switching between screens
-TextEditingController for handling text input
+---
 
+## Concepts Used
 
-Learning Objectives
+- `StatefulWidget` and `setState` for state management
+- `SharedPreferences` for persistent local storage
+- `ListView.builder` for displaying dynamic list
+- `TextEditingController` for handling text input
+- `ListTile` for displaying each task
+- `BottomNavigationBar` for switching between screens
+- Icons from the `Icons` library
 
-Understand basic state management using setState
-Save and retrieve data locally using SharedPreferences
-Build a simple list app with add and delete functionality
+---
+
+## How to Run
+
+```bash
+flutter pub get
+flutter run
+```
